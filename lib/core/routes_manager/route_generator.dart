@@ -34,10 +34,7 @@ class RouteGenerator {
           ),
         );
       case Routes.mainLayoutRoute:
-        return MaterialPageRoute(
-          builder: (_) =>
-              MainLayout(),
-        );
+        return MaterialPageRoute(builder: (_) => MainLayout());
       case Routes.movieDetailsRoute:
         return MaterialPageRoute(
           builder: (_) =>
