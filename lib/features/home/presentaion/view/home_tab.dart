@@ -1,10 +1,75 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movie/core/resources/color_manager.dart';
+import 'package:movie/core/widgets/movie_card.dart';
+import 'package:movie/features/main_layout/data/data_source_impl/movie_api_remote_data_source.dart';
+import 'package:movie/features/main_layout/data/repo_impl/movie_repo_impl.dart';
+import 'package:movie/features/main_layout/domin/usecases/movies_usecase.dart';
+import 'package:movie/features/main_layout/presentation/view_model/main_layout_view_model.dart';
 
-class HomeTab extends StatelessWidget {
+class HomeTab extends StatefulWidget {
   const new({super.key});
 
   @override
+  State<HomeTab> createState() => _HomeTabState();
+}
+
+class _HomeTabState extends State<HomeTab> {
+  late MainLayoutViewModel viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    viewModel = MainLayoutViewModel(
+      moviesUseCase: MoviesUseCase(
+        repo: MovieRepoImpl(remoteDataSource: MovieApiRemoteDataSource()),
+      ),
+    );
+    viewModel.getMovies();
+  }
+
+  @override
+  void dispose() {
+    viewModel.close();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Expanded(child: Container(color: Colors.red));
+    return SafeArea(
+      child: BlocProvider.value(
+        value: viewModel,
+        child: Column(
+          children: [
+            BlocBuilder<MainLayoutViewModel, MoviesState>(
+              builder: (context, state) {
+                return switch (state) {
+                  MoviesSuccessState() => Expanded(
+                    child: ListView.builder(
+                      itemBuilder: (context, index) {
+                        return MovieCard(movie: state.movies.movies[index]);
+                      },
+                      itemCount: state.movies.movies.length,
+                    ),
+                  ),
+
+                  MoviesLoadingState() => Center(
+                    child: CircularProgressIndicator(color: ColorManager.white),
+                  ),
+                  MoviesErrorState() => Center(
+                    child: Text(
+                      state.message!,
+                      style: TextStyle(color: ColorManager.white, fontSize: 24),
+                    ),
+                  ),
+
+                  MoviesInitialState() => SizedBox(),
+                };
+              },
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

@@ -18,7 +18,7 @@ class _MainLayoutState extends State<MainLayout> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(children: [taps[selectedTapIndex]]),
+      body: Column(children: [Expanded(child: taps[selectedTapIndex])]),
 
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,

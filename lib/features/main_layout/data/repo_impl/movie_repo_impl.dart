@@ -19,7 +19,7 @@ class MovieRepoImpl implements MovieRepo {
       );
       return Left(response.data!.movie!.toMovieEntity());
     } on AppExceptions catch (exception) {
-      return Right(throw exception.message);
+      return Right(exception.message);
     }
   }
 
@@ -29,7 +29,7 @@ class MovieRepoImpl implements MovieRepo {
       MoviesResponse moviesResponse = await remoteDataSource.movieList();
       return Left(moviesResponse.data!.toMoviesEntity());
     } on AppExceptions catch (exception) {
-      return Right(throw exception.message);
+      return Right(exception.message);
     }
   }
 
@@ -42,7 +42,7 @@ class MovieRepoImpl implements MovieRepo {
           .movieSuggestions(movieID);
       return Left(response.data!.toMoviesEntity());
     } on AppExceptions catch (exception) {
-      return Right(throw exception.message);
+      return Right(exception.message);
     }
   }
 }

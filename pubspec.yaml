@@ -38,6 +38,7 @@ dependencies:
   flutter_screenutil: ^5.9.3
   dio: ^5.11.1
   dartz: ^0.10.1
+  flutter_bloc: ^9.1.2
 
 
 dev_dependencies:

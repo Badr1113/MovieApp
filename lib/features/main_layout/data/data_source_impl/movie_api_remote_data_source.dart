@@ -22,8 +22,9 @@ class MovieApiRemoteDataSource implements MovieRemoteDataSource {
     } catch (exception) {
       String? message;
       if (exception is DioException) {
-        message = exception.response!.data["status_message"];
+        message = exception.response?.data["status_message"];
       }
+      message = exception.toString();
       throw AppExceptions(message: message ?? "Failed To Get Movies");
     }
   }
@@ -37,8 +38,9 @@ class MovieApiRemoteDataSource implements MovieRemoteDataSource {
     } catch (exception) {
       String? message;
       if (exception is DioException) {
-        message = exception.response!.data["status_message"];
+        message = exception.response?.data["status_message"];
       }
+      message = exception.toString();
       throw AppExceptions(message: message ?? "Failed To Get Movie Details");
     }
   }
@@ -54,8 +56,9 @@ class MovieApiRemoteDataSource implements MovieRemoteDataSource {
     } catch (exception) {
       String? message;
       if (exception is DioException) {
-        message = exception.response!.data["status_message"];
+        message = exception.response?.data["status_message"];
       }
+      message = exception.toString();
       throw AppExceptions(
         message: message ?? "Failed to get Movie Suggestions",
       );
