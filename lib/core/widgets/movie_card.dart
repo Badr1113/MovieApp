@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie/core/resources/color_manager.dart';
@@ -14,7 +15,20 @@ class MovieCard extends StatelessWidget {
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(16)),
       child: Stack(
         children: [
-          Image.network(movie.mediumCoverImage),
+          ClipRRect(
+            borderRadius: BorderRadiusGeometry.circular(16),
+            child: CachedNetworkImage(
+              imageUrl: movie.mediumCoverImage,
+
+              placeholder: (_, _) => Center(
+                child: CircularProgressIndicator(
+                  color: ColorManager.white,
+                  padding: EdgeInsets.all(20),
+                ),
+              ),
+              errorWidget: (_, _, _) => Icon(Icons.broken_image),
+            ),
+          ),
           Container(
             decoration: BoxDecoration(
               color: Colors.black.withValues(alpha: 0.5),
