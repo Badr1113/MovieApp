@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:movie/features/auth/presentation/screens/login/login_screen.dart';
-import 'package:movie/features/auth/presentation/screens/register/register_screen.dart';
 import 'package:movie/features/main_layout/presentation/view/main_layout.dart';
 import 'package:movie/features/onboarding/presentation/screens/onboarding_screen.dart';
 
@@ -22,11 +20,13 @@ class RouteGenerator {
         );
       case Routes.loginRoute:
         return MaterialPageRoute(
-          builder: (_) =>LoginScreen(),
+          builder: (_) =>
+              const Scaffold(body: Center(child: Text("Login Screen"))),
         );
       case Routes.registerRoute:
         return MaterialPageRoute(
-          builder: (_) =>RegisterScreen(),
+          builder: (_) =>
+              const Scaffold(body: Center(child: Text("Register Screen"))),
         );
       case Routes.forgetPasswordRoute:
         return MaterialPageRoute(

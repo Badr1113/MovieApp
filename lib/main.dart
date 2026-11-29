@@ -29,7 +29,7 @@ class MyApp extends StatelessWidget {
         theme: ThemeManager.lightTheme,
         onGenerateRoute: RouteGenerator.getRoute,
         //todo change in to login late
-        initialRoute: isSeen?Routes.loginRoute :Routes.onboardingRoute,
+        initialRoute: isSeen?Routes.mainLayoutRoute :Routes.onboardingRoute,
       ),
     );
   }
