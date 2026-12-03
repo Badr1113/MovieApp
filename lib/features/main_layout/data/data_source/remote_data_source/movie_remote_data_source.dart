@@ -3,7 +3,7 @@ import 'package:movie/features/main_layout/data/models/movie_suggestions_respons
 import 'package:movie/features/main_layout/data/models/movies_response/movies_response.dart';
 
 abstract class MovieRemoteDataSource {
-  Future<MoviesResponse> movieList();
+  Future<MoviesResponse> movieList({required int limit, required int page});
   Future<MovieDetailsResponse> movieDetails(String movieID);
   Future<MovieSuggestionsResponse> movieSuggestions(String movieID);
 }

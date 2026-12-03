@@ -24,9 +24,15 @@ class MovieRepoImpl implements MovieRepo {
   }
 
   @override
-  Future<Either<MoviesEntity, String>> getMoviesList() async {
+  Future<Either<MoviesEntity, String>> getMoviesList({
+    required int limit,
+    required int page,
+  }) async {
     try {
-      MoviesResponse moviesResponse = await remoteDataSource.movieList();
+      MoviesResponse moviesResponse = await remoteDataSource.movieList(
+        page: page,
+        limit: limit,
+      );
       return Left(moviesResponse.data!.toMoviesEntity());
     } on AppExceptions catch (exception) {
       return Right(exception.message);

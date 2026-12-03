@@ -14,9 +14,15 @@ class MovieApiRemoteDataSource implements MovieRemoteDataSource {
   }
 
   @override
-  Future<MoviesResponse> movieList() async {
+  Future<MoviesResponse> movieList({
+    required int limit,
+    required int page,
+  }) async {
     try {
-      Response response = await dio.get(RemoteConstants.moviesLestEndPoint);
+      Response response = await dio.get(
+        RemoteConstants.moviesLestEndPoint,
+        queryParameters: {"page": "$page", "limit": "$limit"},
+      );
       var data = response.data;
       return MoviesResponse.fromJson(data);
     } catch (exception) {
