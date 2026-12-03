@@ -25,7 +25,7 @@ class _HomeTabState extends State<HomeTab> {
         repo: MovieRepoImpl(remoteDataSource: MovieApiRemoteDataSource()),
       ),
     );
-    viewModel.getMovies();
+    // viewModel.getMovies();
   }
 
   @override

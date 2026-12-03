@@ -12,7 +12,7 @@ class Movie {
   int? year;
   double? rating;
   int? runtime;
-  List<String>? genres;
+  List<dynamic>? genres;
   String? summary;
   String? descriptionFull;
   String? synopsis;
@@ -69,7 +69,7 @@ class Movie {
     year: data['year'] as int?,
     rating: (data['rating'] as num?)?.toDouble(),
     runtime: data['runtime'] as int?,
-    genres: data['genres'] as List<String>?,
+    genres: data['genres'] as List<dynamic>?,
     summary: data['summary'] as String?,
     descriptionFull: data['description_full'] as String?,
     synopsis: data['synopsis'] as String?,
@@ -91,9 +91,9 @@ class Movie {
 
   MovieEntity toMovieEntity() {
     return MovieEntity(
-      id: id!,
-      rating: rating!,
-      mediumCoverImage: mediumCoverImage!,
+      id: id ?? 0,
+      rating: rating ?? 0.0,
+      mediumCoverImage: mediumCoverImage ?? "",
     );
   }
 }

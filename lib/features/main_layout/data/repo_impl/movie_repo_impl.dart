@@ -9,25 +9,49 @@ import 'package:movie/features/main_layout/domin/entities/movies_entity.dart';
 import 'package:movie/features/main_layout/domin/repo/movie_repo.dart';
 
 class MovieRepoImpl implements MovieRepo {
-  late MovieRemoteDataSource remoteDataSource;
+  final MovieRemoteDataSource remoteDataSource;
+
   MovieRepoImpl({required this.remoteDataSource});
+
   @override
   Future<Either<MovieEntity, String>> getMovieDetails(String movieID) async {
     try {
-      MovieDetailsResponse response = await remoteDataSource.movieDetails(
+      final MovieDetailsResponse response = await remoteDataSource.movieDetails(
         movieID,
       );
-      return Left(response.data!.movie!.toMovieEntity());
+      final movie = response.data?.movie;
+      if (movie == null) {
+        return const Right("Movie details not found");
+      }
+      return Left(movie.toMovieEntity());
     } on AppExceptions catch (exception) {
       return Right(exception.message);
     }
   }
 
   @override
-  Future<Either<MoviesEntity, String>> getMoviesList() async {
+  Future<Either<MoviesEntity, String>> getMoviesList({
+    String? queryTerm,
+    String? genre,
+    int page = 1,
+    int limit = 20,
+  }) async {
     try {
-      MoviesResponse moviesResponse = await remoteDataSource.movieList();
-      return Left(moviesResponse.data!.toMoviesEntity());
+      final MoviesResponse moviesResponse = await remoteDataSource.movieList(
+        queryTerm: queryTerm,
+        genre: genre,
+        page: page,
+        limit: limit,
+      );
+
+      final data = moviesResponse.data;
+      if (data == null) {
+        return Left(MoviesEntity.empty(pageNumber: page, limit: limit));
+      }
+
+      return Left(
+        data.toMoviesEntity(fallbackPage: page, fallbackLimit: limit),
+      );
     } on AppExceptions catch (exception) {
       return Right(exception.message);
     }
@@ -38,9 +62,13 @@ class MovieRepoImpl implements MovieRepo {
     String movieID,
   ) async {
     try {
-      MovieSuggestionsResponse response = await remoteDataSource
+      final MovieSuggestionsResponse response = await remoteDataSource
           .movieSuggestions(movieID);
-      return Left(response.data!.toMoviesEntity());
+      final data = response.data;
+      if (data == null) {
+        return const Left(MoviesEntity.empty());
+      }
+      return Left(data.toMoviesEntity());
     } on AppExceptions catch (exception) {
       return Right(exception.message);
     }
