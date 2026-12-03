@@ -43,15 +43,7 @@ class MovieRepoImpl implements MovieRepo {
         page: page,
         limit: limit,
       );
-
-      final data = moviesResponse.data;
-      if (data == null) {
-        return Left(MoviesEntity.empty(pageNumber: page, limit: limit));
-      }
-
-      return Left(
-        data.toMoviesEntity(fallbackPage: page, fallbackLimit: limit),
-      );
+      return Left(moviesResponse.data!.toMoviesEntity());
     } on AppExceptions catch (exception) {
       return Right(exception.message);
     }

@@ -45,35 +45,52 @@ class _HomeTabState extends State<HomeTab> {
             children: [
               BlocBuilder<MainLayoutViewModel, MoviesState>(
                 builder: (context, state) {
-                  return switch (state) {
-                    MoviesSuccessState() => Expanded(
-                      child: GridView.builder(
-                        itemBuilder: (context, index) {
-                          return MovieCard(movie: state.movies.movies[index]);
-                        },
-                        itemCount: state.movies.movies.length,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 2,
-                          mainAxisExtent: 250,
-                          mainAxisSpacing: 10,
-                          // childAspectRatio: 50 ,
+                  return NotificationListener<ScrollNotification>(
+                    onNotification: (scrollInfo) {
+                      if (scrollInfo.metrics.pixels ==
+                          scrollInfo.metrics.maxScrollExtent) {
+                        context.read<MainLayoutViewModel>().getMovies(
+                          isLoadingMore: true,
+                        );
+                      }
+                      return true;
+                    },
+                    child: switch (state) {
+                      MoviesSuccessState() => Expanded(
+                        child: GridView.builder(
+                          itemBuilder: (context, index) {
+                            return MovieCard(movie: state.movies.movies[index]);
+                          },
+                          itemCount: state.movies.movies.length,
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                crossAxisSpacing: 2,
+                                mainAxisExtent: 250,
+                                mainAxisSpacing: 10,
+                                // childAspectRatio: 50 ,
+                              ),
                         ),
                       ),
-                    ),
-          
-                    MoviesLoadingState() => Center(
-                      child: CircularProgressIndicator(color: ColorManager.white),
-                    ),
-                    MoviesErrorState() => Center(
-                      child: Text(
-                        state.message!,
-                        style: TextStyle(color: ColorManager.white, fontSize: 24),
+
+                      MoviesLoadingState() => Center(
+                        child: CircularProgressIndicator(
+                          color: ColorManager.white,
+                        ),
                       ),
-                    ),
-          
-                    MoviesInitialState() => SizedBox(),
-                  };
+                      MoviesErrorState() => Center(
+                        child: Text(
+                          state.message!,
+                          style: TextStyle(
+                            color: ColorManager.white,
+                            fontSize: 24,
+                          ),
+                        ),
+                      ),
+
+                      MoviesInitialState() => SizedBox(),
+                    },
+                  );
                 },
               ),
             ],
