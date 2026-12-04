@@ -1,13 +1,18 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:movie/core/di/di.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/resources/theme_manager.dart';
 import 'core/routes_manager/route_generator.dart';
 import 'core/routes_manager/routes.dart';
+import 'features/auth/presentation/view_model/auth_view_model.dart';
 
 void main()async {
 WidgetsFlutterBinding.ensureInitialized();
+configureDependencies();
+await Firebase.initializeApp();
   final prefs = await SharedPreferences.getInstance();
   final isSeen = prefs.getBool('isSeen') ?? false;
   runApp( MyApp(isSeen:isSeen,));

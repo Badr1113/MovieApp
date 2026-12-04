@@ -22,6 +22,7 @@ class CustomTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextField(
+      cursorColor: Colors.white,
       controller: controller,
       obscureText: isPassword,
       style: const TextStyle(color: ColorManager.white),
