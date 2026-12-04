@@ -43,7 +43,11 @@ class MovieRepoImpl implements MovieRepo {
         page: page,
         limit: limit,
       );
-      return Left(moviesResponse.data!.toMoviesEntity());
+      final data = moviesResponse.data;
+      if (data == null) {
+        return const Left(MoviesEntity.empty());
+      }
+      return Left(data.toMoviesEntity());
     } on AppExceptions catch (exception) {
       return Right(exception.message);
     }

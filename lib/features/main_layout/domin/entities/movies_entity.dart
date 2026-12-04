@@ -17,7 +17,6 @@ class MoviesEntity {
     : movies = const [],
       movieCount = 0;
 
-  // Getter بيحسب إجمالي عدد الصفحات المتاحة بتقسيم العدد الكلي على حجم الصفحة وتقريبه لأقرب رقم صحيح لأعلى
   int get totalPages => limit <= 0 ? 0 : (movieCount / limit).ceil();
 
   bool get hasMore {

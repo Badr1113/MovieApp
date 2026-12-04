@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:movie/core/dependency_injection/di.dart';
 
 import 'core/resources/theme_manager.dart';
 import 'core/routes_manager/route_generator.dart';
 import 'core/routes_manager/routes.dart';
 
 void main() {
+  configureDependencies();
   runApp(const MyApp());
 }
 

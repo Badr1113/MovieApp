@@ -32,9 +32,15 @@ class MovieApiRemoteDataSource implements MovieRemoteDataSource {
         "limit": limit,
         "sort_by": "rating",
       };
+      if (queryTerm != null && queryTerm.trim().isNotEmpty) {
+        queryParameters["query_term"] = queryTerm.trim();
+      }
+      if (genre != null && genre.trim().isNotEmpty) {
+        queryParameters["genre"] = genre.trim();
+      }
       Response response = await dio.get(
         RemoteConstants.moviesLestEndPoint,
-        queryParameters: {"page": "$page", "limit": "$limit"},
+        queryParameters: queryParameters,
       );
       var data = response.data;
       return MoviesResponse.fromJson(data);

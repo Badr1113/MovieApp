@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 
 import '../resources/color_manager.dart';
 
-/// FROM Mohamed Fawzy You can Change it as you need or remove it
-
 class CustomTextField extends StatelessWidget {
   final String hintText;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
   final bool isPassword;
   final bool isSearch;
-  void Function(String controllerText) getController;
-  TextEditingController controller = TextEditingController();
+  final void Function(String controllerText) getController;
+  final void Function(String controllerText)? onChanged;
+  final TextEditingController? textEditingController;
+  final TextEditingController controller = TextEditingController();
 
   CustomTextField({
     super.key,
@@ -21,15 +21,17 @@ class CustomTextField extends StatelessWidget {
     this.isPassword = false,
     required this.getController,
     this.isSearch = false,
+    this.onChanged,
+    this.textEditingController,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextField(
-      textInputAction: isSearch == true ? TextInputAction.done : null,
+      textInputAction: isSearch ? TextInputAction.search : null,
       cursorColor: ColorManager.white,
-      onSubmitted: getController,
-      controller: controller,
+      onChanged: onChanged,
+      controller: textEditingController ?? controller,
       obscureText: isPassword,
       style: const TextStyle(color: ColorManager.white),
       decoration: InputDecoration(

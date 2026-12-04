@@ -40,7 +40,7 @@ dependencies:
   dartz: ^0.10.1
   flutter_bloc: ^9.1.2
   cached_network_image: ^4.0.7
-  skeletonizer: ^3.0.0
+  get_it: ^9.3.0
 
 
 dev_dependencies:
