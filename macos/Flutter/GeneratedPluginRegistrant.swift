@@ -5,9 +5,10 @@
 import FlutterMacOS
 import Foundation
 
-import firebase_core
-import cloud_firestore
-import firebase_auth
+import sqflite_darwin
+
+func RegisterGeneratedPlugins(registry: FlutterPluginRegistry) {
+  SqflitePlugin.register(with: registry.registrar(forPlugin: "SqflitePlugin"))
 import shared_preferences_foundation
 
 func RegisterGeneratedPlugins(registry: FlutterPluginRegistry) {
