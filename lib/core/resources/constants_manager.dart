@@ -14,6 +14,8 @@ static const String onBoardingSubTitleSlide3= "Save movies to your watchlist to 
 static const String onBoardingSubTitleSlide4= "Share your thoughts on the movies\n you've watched. Dive deep into film\n details and help others discover great\n movies with your reviews.";
 static const String onBoardingSubTitleSlide5= "";
 
+  static const String usersCollection = "Users";
+
 
 }
 

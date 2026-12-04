@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import '../resources/color_manager.dart';
 
-/// FROM Mohamed Fawzy You can Change it as you need or remove it
-
-
-
 class CustomTextField extends StatelessWidget {
   final String hintText;
   final IconData? prefixIcon;
+  final Widget? prefixWidget;
   final Widget? suffixIcon;
   final bool isPassword;
   final TextEditingController? controller;
@@ -16,6 +13,7 @@ class CustomTextField extends StatelessWidget {
     super.key,
     required this.hintText,
     this.prefixIcon,
+    this.prefixWidget,
     this.suffixIcon,
     this.isPassword = false,
     this.controller,
@@ -24,13 +22,15 @@ class CustomTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextField(
+      cursorColor: Colors.white,
       controller: controller,
       obscureText: isPassword,
       style: const TextStyle(color: ColorManager.white),
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: const TextStyle(color: ColorManager.grey),
-        prefixIcon: prefixIcon != null ? Icon(prefixIcon, color: ColorManager.white) : null,
+        prefixIcon: prefixWidget ??
+            (prefixIcon != null ? Icon(prefixIcon, color: ColorManager.white) : null),
         suffixIcon: suffixIcon,
         filled: true,
         fillColor: ColorManager.cardBackground,

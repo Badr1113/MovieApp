@@ -2,18 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:movie/core/resources/font_manager.dart';
 import '../resources/color_manager.dart';
 
-
-/// FROM Mohamed Fawzy You can Change it as you need or remove it
-
-
-
 class CustomButton extends StatelessWidget {
   final String text;
   final VoidCallback onPressed;
   final Color? backgroundColor;
   final Color? textColor;
-final TextStyle? fontWeight;
-final Color? borderSideColor;
+  final FontWeight? fontWeight;
+  final double? fontSize;
+  final Color? borderSideColor;
+  final Widget? prefixIcon;
+
   const CustomButton({
     super.key,
     required this.text,
@@ -21,7 +19,9 @@ final Color? borderSideColor;
     this.backgroundColor,
     this.textColor,
     this.fontWeight,
-    this.borderSideColor
+    this.fontSize,
+    this.borderSideColor,
+    this.prefixIcon,
   });
 
   @override
@@ -30,19 +30,28 @@ final Color? borderSideColor;
       style: ElevatedButton.styleFrom(
         backgroundColor: backgroundColor ?? ColorManager.primaryYellow,
         shape: RoundedRectangleBorder(
-          side: BorderSide(color:borderSideColor??Colors.transparent,width: 1.5 ),
+          side: BorderSide(color: borderSideColor ?? Colors.transparent, width: 1.5),
           borderRadius: BorderRadius.circular(15),
         ),
         minimumSize: const Size(double.infinity, 50),
       ),
       onPressed: onPressed,
-      child: Text(
-        text,
-        style: TextStyle(
-          color: textColor ?? ColorManager.primaryBackground,
-          fontSize: FontSize.s20,
-          fontWeight: FontWeightManager.semiBold,
-        ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (prefixIcon != null) ...[
+            prefixIcon!,
+            const SizedBox(width: 10),
+          ],
+          Text(
+            text,
+            style: TextStyle(
+              color: textColor ?? ColorManager.primaryBackground,
+              fontSize: fontSize ?? FontSize.s20,
+              fontWeight: fontWeight ?? FontWeightManager.semiBold,
+            ),
+          ),
+        ],
       ),
     );
   }
