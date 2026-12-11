@@ -15,9 +15,11 @@ class MovieSuggestions {
           .toList(),
     );
   }
+  // تحويل المقترحات لـ MoviesEntity مع حماية من null لو القائمة رجعت فاضية
   MoviesEntity toMoviesEntity() {
     return MoviesEntity(
-      movies: movies!.map((movie) => movie.toMovieEntity()).toList(),
+      movies: movies?.map((movie) => movie.toMovieEntity()).toList() ?? [],
+      movieCount: movieCount ?? 0,
     );
   }
 }

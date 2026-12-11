@@ -7,16 +7,23 @@ class CustomTextField extends StatelessWidget {
   final Widget? prefixWidget;
   final Widget? suffixIcon;
   final bool isPassword;
-  final TextEditingController? controller;
+  final bool isSearch;
+  final void Function(String controllerText) getController;
+  final void Function(String controllerText)? onChanged;
+  final TextEditingController? textEditingController;
+  final TextEditingController controller = TextEditingController();
 
-  const CustomTextField({
+  CustomTextField({
     super.key,
     required this.hintText,
     this.prefixIcon,
     this.prefixWidget,
     this.suffixIcon,
     this.isPassword = false,
-    this.controller,
+    required this.getController,
+    this.isSearch = false,
+    this.onChanged,
+    this.textEditingController,
   });
 
   @override
