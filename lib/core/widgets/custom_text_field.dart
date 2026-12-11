@@ -8,10 +8,9 @@ class CustomTextField extends StatelessWidget {
   final Widget? suffixIcon;
   final bool isPassword;
   final bool isSearch;
-  final void Function(String controllerText) getController;
   final void Function(String controllerText)? onChanged;
-  final TextEditingController? textEditingController;
-  final TextEditingController controller = TextEditingController();
+  final TextEditingController? controller;
+  void Function(String query) ?getController;
 
   CustomTextField({
     super.key,
@@ -20,18 +19,19 @@ class CustomTextField extends StatelessWidget {
     this.prefixWidget,
     this.suffixIcon,
     this.isPassword = false,
-    required this.getController,
     this.isSearch = false,
     this.onChanged,
-    this.textEditingController,
+    this.controller,
+    this.getController
   });
 
   @override
   Widget build(BuildContext context) {
     return TextField(
       cursorColor: Colors.white,
-      controller: controller,
       obscureText: isPassword,
+      onChanged: onChanged,
+      controller:controller,
       style: const TextStyle(color: ColorManager.white),
       decoration: InputDecoration(
         hintText: hintText,

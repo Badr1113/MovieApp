@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:movie/core/dependency_injection/di.dart';
+import 'package:movie/core/di/di.dart';
 import 'package:movie/core/resources/color_manager.dart';
 import 'package:movie/core/widgets/custom_text_field.dart';
 import 'package:movie/core/widgets/movie_card.dart';
@@ -15,7 +15,7 @@ class SearchTab extends StatefulWidget {
 
 class _SearchTabState extends State<SearchTab> {
   late final MainLayoutViewModel viewModel;
-  final TextEditingController controller = TextEditingController();
+  final TextEditingController searchController = TextEditingController();
 
   @override
   void initState() {
@@ -25,7 +25,7 @@ class _SearchTabState extends State<SearchTab> {
 
   @override
   void dispose() {
-    controller.dispose();
+    searchController.dispose();
     viewModel.close();
     super.dispose();
   }
@@ -49,22 +49,18 @@ class _SearchTabState extends State<SearchTab> {
           child: Column(
             children: [
               CustomTextField(
+                controller: searchController,
                 hintText: 'Search',
                 isSearch: true,
-                textEditingController: controller,
                 getController: search,
                 onChanged: search,
-                prefixIcon: const Icon(
-                  Icons.search,
-                  color: ColorManager.white,
-                  size: 26,
-                ),
+                prefixIcon: Icons.search
               ),
               const SizedBox(height: 16),
               Expanded(
                 child: BlocBuilder<MainLayoutViewModel, MoviesState>(
                   builder: (context, state) {
-                    if (controller.text.trim().isEmpty) {
+                    if (searchController.text.trim().isEmpty) {
                       return const _SearchEmptyState();
                     }
                     if (state is MoviesLoadingState) {
@@ -95,7 +91,7 @@ class _SearchTabState extends State<SearchTab> {
                           if (scrollInfo.metrics.pixels ==
                               scrollInfo.metrics.maxScrollExtent) {
                             viewModel.getMovies(
-                              queryTerm: controller.text.trim(),
+                              queryTerm: searchController.text.trim(),
                               isLoadingMore: true,
                             );
                           }
