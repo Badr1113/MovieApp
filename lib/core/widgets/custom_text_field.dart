@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-
 import '../resources/color_manager.dart';
 
 class CustomTextField extends StatelessWidget {
   final String hintText;
-  final Widget? prefixIcon;
+  final IconData? prefixIcon;
+  final Widget? prefixWidget;
   final Widget? suffixIcon;
   final bool isPassword;
   final bool isSearch;
@@ -17,6 +17,7 @@ class CustomTextField extends StatelessWidget {
     super.key,
     required this.hintText,
     this.prefixIcon,
+    this.prefixWidget,
     this.suffixIcon,
     this.isPassword = false,
     required this.getController,
@@ -28,16 +29,15 @@ class CustomTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextField(
-      textInputAction: isSearch ? TextInputAction.search : null,
-      cursorColor: ColorManager.white,
-      onChanged: onChanged,
-      controller: textEditingController ?? controller,
+      cursorColor: Colors.white,
+      controller: controller,
       obscureText: isPassword,
       style: const TextStyle(color: ColorManager.white),
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: const TextStyle(color: ColorManager.grey),
-        prefixIcon: prefixIcon,
+        prefixIcon: prefixWidget ??
+            (prefixIcon != null ? Icon(prefixIcon, color: ColorManager.white) : null),
         suffixIcon: suffixIcon,
         filled: true,
         fillColor: ColorManager.cardBackground,
